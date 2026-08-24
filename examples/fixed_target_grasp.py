@@ -1,7 +1,7 @@
 """Fixed-target adaptive grasp, lift, place, and release demo.
 
 Hard-coded target pose — no camera / no vision.
-Run from adaptive-grasp:
+Run from the ur3_ghand root:
     python examples/fixed_target_grasp.py
 """
 

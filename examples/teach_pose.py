@@ -3,7 +3,7 @@
 Connect to the UR robot, solve IK for BASE_TARGET_POSE, move the arm there,
 then disconnect and exit — leaving the arm at the target pose ready for teaching.
 
-Run from adaptive-grasp:
+Run from the ur3_ghand root:
     conda run -n grasp python examples/teach_pose.py
 """
 
