@@ -1,0 +1,776 @@
+<?xml version="1.0"?>
+<!-- Merged UR3 + G5 dexterous hand URDF -->
+<robot name="ur3_g5">
+  <link name="physical_base_link" />
+  <joint name="physical_base_to_urdf_base_joint" type="fixed">
+    <parent link="physical_base_link" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+  </joint>
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/base.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+      <inertia ixx="0.0030531654454" ixy="0.0" ixz="0.0" iyy="0.0030531654454" iyz="0.0" izz="0.005625" />
+    </inertial>
+  </link>
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="shoulder_link" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.1519" />
+    <axis xyz="0 0 1" />
+    <limit effort="330.0" lower="-3.14159265359" upper="3.14159265359" velocity="2.16" />
+  </joint>
+  <link name="shoulder_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/shoulder.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/shoulder.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+      <inertia ixx="0.0080931634294" ixy="0.0" ixz="0.0" iyy="0.0080931634294" iyz="0.0" izz="0.005625" />
+    </inertial>
+  </link>
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link" />
+    <child link="upper_arm_link" />
+    <origin rpy="0.0 1.57079632679 0.0" xyz="0.0 0.1198 0.0" />
+    <axis xyz="0 1 0" />
+    <limit effort="330.0" lower="-3.14159265359" upper="3.14159265359" velocity="2.16" />
+  </joint>
+  <link name="upper_arm_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/upperarm.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/upperarm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3.42" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.121825" />
+      <inertia ixx="0.0217284832211" ixy="0.0" ixz="0.0" iyy="0.0217284832211" iyz="0.0" izz="0.00961875" />
+    </inertial>
+  </link>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link" />
+    <child link="forearm_link" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 -0.0925 0.24365" />
+    <axis xyz="0 1 0" />
+    <limit effort="150.0" lower="-3.14159265359" upper="3.14159265359" velocity="3.15" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="forearm_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/forearm.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/forearm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.26" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.106625" />
+      <inertia ixx="0.00654680644378" ixy="0.0" ixz="0.0" iyy="0.00654680644378" iyz="0.0" izz="0.00354375" />
+    </inertial>
+  </link>
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link" />
+    <child link="wrist_1_link" />
+    <origin rpy="0.0 1.57079632679 0.0" xyz="0.0 0.0 0.21325" />
+    <axis xyz="0 1 0" />
+    <limit effort="54.0" lower="-3.14159265359" upper="3.14159265359" velocity="3.2" />
+  </joint>
+  <link name="wrist_1_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/wrist1.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/wrist1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.8" />
+      <origin rpy="0 0 0" xyz="0.0 0.08505 0.0" />
+      <inertia ixx="0.002084999166" ixy="0.0" ixz="0.0" iyy="0.002084999166" iyz="0.0" izz="0.00225" />
+    </inertial>
+  </link>
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link" />
+    <child link="wrist_2_link" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.08505 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="54.0" lower="-3.14159265359" upper="3.14159265359" velocity="3.2" />
+  </joint>
+  <link name="wrist_2_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/wrist2.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/wrist2.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.8" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.08535" />
+      <inertia ixx="0.002084999166" ixy="0.0" ixz="0.0" iyy="0.002084999166" iyz="0.0" izz="0.00225" />
+    </inertial>
+  </link>
+  <joint name="wrist_3_joint" type="revolute">
+    <parent link="wrist_2_link" />
+    <child link="wrist_3_link" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.08535" />
+    <axis xyz="0 1 0" />
+    <limit effort="54.0" lower="-3.14159265359" upper="3.14159265359" velocity="3.2" />
+  </joint>
+  <link name="wrist_3_link">
+    <visual>
+      <geometry>
+        <mesh filename="ur3/meshes/visual/wrist3.dae" />
+      </geometry>
+      <material name="LightGrey">
+        <color rgba="0.7 0.7 0.7 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="ur3/meshes/collision/wrist3.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.35" />
+      <origin rpy="1.57079632679 0 0" xyz="0.0 0.0619 0.0" />
+      <inertia ixx="0.00013626661216" ixy="0.0" ixz="0.0" iyy="0.00013626661216" iyz="0.0" izz="0.0001792" />
+    </inertial>
+  </link>
+  <joint name="ee_fixed_joint" type="fixed">
+    <parent link="wrist_3_link" />
+    <child link="ee_link" />
+    <origin rpy="0.0 0.0 1.57079632679" xyz="0.0 0.0819 0.0" />
+  </joint>
+  <link name="ee_link">
+    <collision>
+      <geometry>
+        <box size="0.01 0.01 0.01" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="-0.01 0 0" />
+    </collision>
+  </link>
+  <link name="g5_base_link">
+    <inertial>
+      <origin xyz="-0.00271073608322841 0.000916705182762543 0.0504770196299615" rpy="0 0 0" />
+      <mass value="0.0473225316681063" />
+      <inertia ixx="2.66939954751402E-05" ixy="1.73268144892475E-08" ixz="-1.27299117587625E-06" iyy="4.70095935375361E-05" iyz="-7.71628695792381E-07" izz="2.45763086269662E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="g5_LF-MCP">
+    <inertial>
+      <origin xyz="0.0153339214287627 0.00446953539122893 4.26978722101526E-06" rpy="0 0 0" />
+      <mass value="0.00392865654114735" />
+      <inertia ixx="1.60169479113692E-07" ixy="-2.70089161397938E-08" ixz="-2.05958351637403E-10" iyy="6.00664021518698E-07" iyz="6.63517997889699E-11" izz="5.71712969814145E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/LF-MCP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/LF-MCP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_LF-MCP" type="revolute">
+    <origin xyz="-0.034185 0.0010526 0.092671" rpy="3.1416 -1.5014 3.1416" />
+    <parent link="g5_base_link" />
+    <child link="g5_LF-MCP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_LF-PIP">
+    <inertial>
+      <origin xyz="0.00941920349273723 -0.00118586230951856 1.60852440264647E-06" rpy="0 0 0" />
+      <mass value="0.000552532598598204" />
+      <inertia ixx="1.37105208168192E-08" ixy="3.82920445022335E-09" ixz="2.40172716762345E-12" iyy="1.71131773659681E-08" iyz="-2.74491687824767E-12" izz="1.77030803146115E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/LF-PIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/LF-PIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_LF-PIP" type="revolute">
+    <origin xyz="0.0358 0.0071 0" rpy="0 0 0" />
+    <parent link="g5_LF-MCP" />
+    <child link="g5_LF-PIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.2915436464758039" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_LF-DIP">
+    <inertial>
+      <origin xyz="0.0104713096974959 0.00182018470660842 -3.98917444528746E-08" rpy="0 0 0" />
+      <mass value="0.00298842892164664" />
+      <inertia ixx="5.53240977171607E-08" ixy="-1.02872890728891E-08" ixz="1.59702289464919E-11" iyy="1.39389189042801E-07" iyz="1.11411397659067E-11" izz="1.22927068772072E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/LF-DIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/LF-DIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_LF-DIP" type="revolute">
+    <origin xyz="0.017986 -0.0050524 0" rpy="0 0 0" />
+    <parent link="g5_LF-PIP" />
+    <child link="g5_LF-DIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_RF-MCP">
+    <inertial>
+      <origin xyz="0.020923950577954 0.00400337181296795 1.37439326196587E-05" rpy="0 0 0" />
+      <mass value="0.00600156291814261" />
+      <inertia ixx="2.58258237999149E-07" ixy="-2.84407629046594E-08" ixz="-1.22407486943138E-10" iyy="1.20948564215457E-06" iyz="3.28067182640695E-11" izz="1.14231281743031E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/RF-MCP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/RF-MCP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_RF-MCP" type="revolute">
+    <origin xyz="-0.013536 0.0010526 0.096396" rpy="3.1416 -1.5343 3.1416" />
+    <parent link="g5_base_link" />
+    <child link="g5_RF-MCP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_RF-PIP">
+    <inertial>
+      <origin xyz="0.0124332892616902 -0.0010146107672276 1.00271994668902E-06" rpy="0 0 0" />
+      <mass value="0.000695610382487929" />
+      <inertia ixx="1.74405743332178E-08" ixy="7.10261681788084E-09" ixz="3.52017883066888E-12" iyy="3.05302174900127E-08" iyz="-2.20181125177242E-12" izz="3.01739703353512E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/RF-PIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/RF-PIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_RF-PIP" type="revolute">
+    <origin xyz="0.0444 0.0071 0" rpy="0 0 0" />
+    <parent link="g5_RF-MCP" />
+    <child link="g5_RF-PIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_RF-DIP">
+    <inertial>
+      <origin xyz="0.00940601943382005 0.00276873253611054 -4.56609274404607E-07" rpy="0 0 0" />
+      <mass value="0.00282493373276152" />
+      <inertia ixx="5.0210285471275E-08" ixy="-8.92260469952666E-09" ixz="1.21204836777013E-11" iyy="1.31433029052823E-07" iyz="8.56207538995895E-12" izz="1.13405393607202E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/RF-DIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/RF-DIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_RF-DIP" type="revolute">
+    <origin xyz="0.022984 -0.0050868 0" rpy="0 0 0" />
+    <parent link="g5_RF-PIP" />
+    <child link="g5_RF-DIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_MF-MCP">
+    <inertial>
+      <origin xyz="0.0209239451759359 0.00400337064368188 -9.36308289103786E-06" rpy="0 0 0" />
+      <mass value="0.00600155662631237" />
+      <inertia ixx="2.58257997529267E-07" ixy="-2.84409650623861E-08" ixz="-1.22335903352473E-10" iyy="1.20948490419723E-06" iyz="3.28284064742908E-11" izz="1.14231194390905E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/MF-MCP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/MF-MCP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_MF-MCP" type="revolute">
+    <origin xyz="0.007228 0.0010526 0.099132" rpy="3.1416 -1.5708 3.1416" />
+    <parent link="g5_base_link" />
+    <child link="g5_MF-MCP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_MF-PIP">
+    <inertial>
+      <origin xyz="0.0124332856929348 -0.00101465179084568 9.99753494900814E-07" rpy="0 0 0" />
+      <mass value="0.000695610038650658" />
+      <inertia ixx="1.74406171297231E-08" ixy="7.10266191991609E-09" ixz="3.52084952286088E-12" iyy="3.05301659614245E-08" iyz="-2.20132993558218E-12" izz="3.01739743877162E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/MF-PIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/MF-PIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_MF-PIP" type="revolute">
+    <origin xyz="0.0444 0.0071 0" rpy="0 0 0" />
+    <parent link="g5_MF-MCP" />
+    <child link="g5_MF-PIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_MF-DIP">
+    <inertial>
+      <origin xyz="0.00940605406015591 0.00276870120078602 -4.46008308871253E-07" rpy="0 0 0" />
+      <mass value="0.00282492167654593" />
+      <inertia ixx="5.02098233810151E-08" ixy="-8.92226865900633E-09" ixz="1.22553567167598E-11" iyy="1.31432722513307E-07" iyz="8.59054172926911E-12" izz="1.13404887722724E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/MF-DIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/MF-DIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_MF-DIP" type="revolute">
+    <origin xyz="0.022984 -0.0050868 0" rpy="0 0 0" />
+    <parent link="g5_MF-PIP" />
+    <child link="g5_MF-DIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_IF-Swing">
+    <inertial>
+      <origin xyz="2.5929321686366E-05 8.87068066571239E-09 0.0013963903971978" rpy="0 0 0" />
+      <mass value="0.00023775132855942" />
+      <inertia ixx="8.17349179109543E-09" ixy="1.2906246554618E-14" ixz="8.98624488744725E-11" iyy="3.41592593620377E-09" iyz="-1.40402659351387E-14" izz="6.17353958251684E-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-Swing.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-Swing.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_IF-Swing" type="revolute">
+    <origin xyz="0.028566 0.0087526 0.095927" rpy="1.5708 1.5708 0" />
+    <parent link="g5_base_link" />
+    <child link="g5_IF-Swing" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-0.17453292519943295" upper="0.17453292519943295" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_IF-MCP">
+    <inertial>
+      <origin xyz="-0.00401384759845259 0.0238089440365024 2.07586230363543E-06" rpy="0 0 0" />
+      <mass value="0.005554669445331" />
+      <inertia ixx="9.96126159942489E-07" ixy="5.57349957824846E-08" ixz="-2.22368326224145E-11" iyy="2.407493980261E-07" iyz="-1.48170994793706E-10" izz="9.20879972481781E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-MCP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-MCP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_IF-MCP" type="revolute">
+    <origin xyz="0 0 0.0077" rpy="1.5708 -1.5708 0" />
+    <parent link="g5_IF-Swing" />
+    <child link="g5_IF-MCP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_IF-PIP">
+    <inertial>
+      <origin xyz="0.00100079254884579 0.0124344089865554 9.99749372024294E-07" rpy="0 0 0" />
+      <mass value="0.000695610011887975" />
+      <inertia ixx="3.05459838188398E-08" ixy="-7.08805397891822E-09" ixz="2.1966673125417E-12" iyy="1.74247984885963E-08" iyz="3.52336656848923E-12" izz="3.01739734869571E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-PIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-PIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_IF-PIP" type="revolute">
+    <origin xyz="-0.0071 0.0444 0" rpy="0 0 0" />
+    <parent link="g5_IF-MCP" />
+    <child link="g5_IF-PIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.3962634015954636" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_IF-DIP">
+    <inertial>
+      <origin xyz="-0.00278440764146965 0.00940141133391906 -4.57530520931587E-07" rpy="0 0 0" />
+      <mass value="0.00282492906386554" />
+      <inertia ixx="1.31403038435418E-07" ixy="9.05781092582975E-09" ixz="-8.58831173351109E-12" iyy="5.02400395660287E-08" iyz="1.21109872510137E-11" izz="1.13405051071264E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-DIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/IF-DIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_IF-DIP" type="revolute">
+    <origin xyz="0.0050612 0.022989 0" rpy="0 0 0" />
+    <parent link="g5_IF-PIP" />
+    <child link="g5_IF-DIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_TH-Rotation">
+    <inertial>
+      <origin xyz="-0.000267166026690644 0.00237981784555273 0.000100721748916763" rpy="0 0 0" />
+      <mass value="0.0013670411939674" />
+      <inertia ixx="2.04804539859106E-07" ixy="2.69241165616155E-08" ixz="1.36961068868155E-09" iyy="3.69858673850049E-08" iyz="6.32257093459553E-09" izz="2.2088053314023E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-Rotation.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-Rotation.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_TH-Rotation" type="revolute">
+    <origin xyz="0.015523 -0.021447 0.035466" rpy="1.5708 0 0" />
+    <parent link="g5_base_link" />
+    <child link="g5_TH-Rotation" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.17453292519943295" upper="1.0471975511965976" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_TH-Swing">
+    <inertial>
+      <origin xyz="0.00690220075598525 0.000200971396601848 -0.00224475397683709" rpy="0 0 0" />
+      <mass value="0.000638610720388371" />
+      <inertia ixx="1.47858212961489E-08" ixy="-3.72061962674053E-10" ixz="-9.95519018836986E-10" iyy="1.26459952365083E-08" iyz="6.16887231503558E-11" izz="2.4562029916591E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-Swing.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-Swing.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_TH-Swing" type="revolute">
+    <origin xyz="0.0028504 -0.00965 0.0045" rpy="-1.5708 -0.34906585 0" />
+    <parent link="g5_TH-Rotation" />
+    <child link="g5_TH-Swing" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0.3490658503988659" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_TH-MCP">
+    <inertial>
+      <origin xyz="-0.0202127752208152 -0.00441421906122076 -0.000161811784459861" rpy="0 0 0" />
+      <mass value="0.00450306753509156" />
+      <inertia ixx="3.94355986512993E-07" ixy="1.5170994293055E-08" ixz="-3.69146365139757E-09" iyy="1.17238651276923E-06" iyz="-3.27049169432298E-10" izz="9.26311505169062E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-MCP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-MCP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_TH-MCP" type="revolute">
+    <origin xyz="0.014 0 -0.00055282" rpy="1.5708 0.5236 3.1416" />
+    <parent link="g5_TH-Swing" />
+    <child link="g5_TH-MCP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.8727" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_TH-PIP">
+    <inertial>
+      <origin xyz="-0.0190832579729579 0.000563752868689446 -6.53036323149114E-07" rpy="0 0 0" />
+      <mass value="0.0028033865906419" />
+      <inertia ixx="1.88440696032979E-07" ixy="3.37464734826748E-08" ixz="-1.95942945563153E-11" iyy="3.29188751812914E-07" iyz="4.63032643444111E-12" izz="2.69698522256866E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-PIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-PIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_TH-PIP" type="revolute">
+    <origin xyz="-0.0415 -0.0067 0" rpy="0 0 0" />
+    <parent link="g5_TH-MCP" />
+    <child link="g5_TH-PIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.1519173063162575" effort="0" velocity="0" />
+  </joint>
+  <link name="g5_TH-DIP">
+    <inertial>
+      <origin xyz="-0.0111980866837776 -0.00157106032027308 -4.83029527348355E-08" rpy="0 0 0" />
+      <mass value="0.00443957341057966" />
+      <inertia ixx="1.03785124916726E-07" ixy="-1.57375691976936E-08" ixz="1.0799991664635E-12" iyy="2.44889148685164E-07" iyz="-4.02666508492288E-12" izz="2.10849765094395E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-DIP.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="G5-URDF-right-hand/meshes/TH-DIP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_TH-DIP" type="revolute">
+    <origin xyz="-0.035045 0.005 0" rpy="0 0 0" />
+    <parent link="g5_TH-PIP" />
+    <child link="g5_TH-DIP" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.5707963267948966" effort="0" velocity="0" />
+  </joint>
+  <joint name="g5_mount_joint" type="fixed">
+    <parent link="ee_link" />
+    <child link="g5_base_link" />
+    <origin xyz="0.025 0.0 0.0" rpy="1.5707963267948966 -0.5235987755982988 1.5707963267948966" />
+  </joint>
+  <link name="g5_palm_sphere">
+    <visual>
+      <geometry>
+        <sphere radius="0.005" />
+      </geometry>
+      <material name="RedSphere">
+        <color rgba="1.0 0.0 0.0 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="g5_palm_sphere_joint" type="fixed">
+    <parent link="g5_base_link" />
+    <child link="g5_palm_sphere" />
+    <origin xyz="0.000 -0.025 0.085" rpy="0.0 0.0 0.0" />
+  </joint>
+</robot>
+

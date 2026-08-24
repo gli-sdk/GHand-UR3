@@ -1,0 +1,13 @@
+pysoem
+netifaces
+setuptools
+wheel
+sphinx
+
+numpy
+pybullet
+matplotlib
+urx
+
+# Optional: collision SDK (install matching wheel from src/wheels/)
+# adaptive-grasp/src/wheels/collision_sdk-0.1.0-cp312-cp312-linux_x86_64.whl

@@ -1,0 +1,1 @@
+controller_joint_names: ['', 'LF-MCP', 'LF-PIP', 'LF-DIP', 'RF-MCP', 'RF-PIP', 'RF-DIP', 'MF-MCP', 'MF-PIP', 'MF-DIP', 'IF-Swing', 'IF-MCP', 'IF-PIP', 'IF-DIP', 'TH-Rotation', 'TH-Swing', 'TH-MCP', 'TH-PIP', 'TH-DIP', ]
