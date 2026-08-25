@@ -81,7 +81,7 @@ def main():
     # Target TCP matrix copied from visual.py. After adding physical_base_link to
     # the URDF root, PyBullet IK uses the same physical robot base frame directly.
     target_tcp_pose_in_robot_base =[]
-    grab_flag =2 #1->bottle,2->orange
+    grab_flag =1 #1->bottle,2->orange
     if grab_flag == 1:
         target_tcp_pose_in_robot_base = [-0.461957, -0.284314, 0.097602, 1.141179, -1.181686, 1.205539]
     elif grab_flag == 2:

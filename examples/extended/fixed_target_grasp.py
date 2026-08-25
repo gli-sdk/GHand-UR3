@@ -2,7 +2,7 @@
 
 Hard-coded target pose — no camera / no vision.
 Run from the ur3_ghand root:
-    python examples/fixed_target_grasp.py
+    python examples/extended/fixed_target_grasp.py
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))

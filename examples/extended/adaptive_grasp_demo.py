@@ -9,7 +9,7 @@ from ur3_ghand.hand.ghand import CommType, GHand
 
 # _logger = logging.getLogger(__name__)
 # configure_logging(level=logging.INFO)
-ROOT = Path(__file__).resolve().parents[1] 
+ROOT = Path(__file__).resolve().parents[2] 
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
