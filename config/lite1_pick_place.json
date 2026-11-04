@@ -1,0 +1,52 @@
+{
+  "robot_ip": "192.168.1.101",
+  "hand_interface": "enx00e04c665f71",
+  "a_pose": [
+    -0.1569267884726456,
+    -0.37425765478427875,
+    0.08900516183696484,
+    1.20115721766479,
+    2.29716083476396,
+    -0.6592112631834448
+  ],
+  "x_offset_m": 0.1,
+  "clearance_m": 0.1,
+  "arm_velocity": 0.8,
+  "arm_acceleration": 0.8,
+  "move_timeout_s": 30.0,
+  "hand_velocity": 15,
+  "hand_current": 20,
+  "hand_timeout_s": 10.0,
+  "grasp_wait_s": 1.0,
+  "open_angles_deg": {
+    "THUMB_TMC_FE": 0,
+    "THUMB_TMC_AA": 75,
+    "FF_MCP": 0,
+    "MF_MCP": 0,
+    "RF_MCP": 0,
+    "LF_MCP": 0
+  },
+  "grasp_currents_pct": {
+    "THUMB_TMC_FE": 10,
+    "FF_MCP": 10,
+    "MF_MCP": 10,
+    "RF_MCP": 10,
+    "LF_MCP": 10
+  },
+  "cpp_sdk_dir": "/home/jdzhang/workspace/GHand-Cpp-SDK",
+  "hand_bridge": "build/lite1_hand_bridge",
+  "taught_open_angles_deg": {
+    "THUMB_TMC_FE": 0,
+    "THUMB_TMC_AA": 75,
+    "FF_MCP": 0,
+    "MF_MCP": 0,
+    "RF_MCP": 0,
+    "LF_MCP": 0
+  },
+  "thumb_hold_current_pct": 10,
+  "grasp_stable_s": 0.5,
+  "grasp_stable_angle_deg": 1.0,
+  "grasp_min_current_pct": 3,
+  "open_stable_s": 0.5,
+  "open_stable_angle_deg": 1.0
+}
