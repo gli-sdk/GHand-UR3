@@ -1,4 +1,9 @@
-"""Persistent C++ SDK process; importing this module never connects hardware."""
+"""Lite1 手部会话：POSITION 预抓/释放，CUSTOM 抓取（AA 位置保持、五个屈曲关节电流目标）。
+位置模式电流为上限；电流模式没有独立的闭合速度设定。状态检查失败会抛出异常，
+不自动清错或重连；可选遥测复用同一连接。SDK Stop 表示停止并保持，不等于禁用。
+
+Persistent C++ SDK process; importing this module never connects hardware.
+"""
 import json
 from collections import deque
 import math

@@ -1,4 +1,6 @@
-"""PICO 锚点相对增量映射——移植 ghand_r1 PicoR1DualArmIK 的单臂语义。
+"""保留的历史纯映射算法；当前无配套遥操执行入口，Lite1 抓放不调用本模块。
+
+PICO 锚点相对增量映射——移植 ghand_r1 PicoR1DualArmIK 的单臂语义。
 
 只在 ``tracking_valid && active(捏 grip)`` 时参与控制：激活瞬间记录手柄位姿
 (p_anchor, q_anchor) 与机械臂当前末端 T_anchor_ee；之后每帧

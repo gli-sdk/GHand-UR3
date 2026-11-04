@@ -1,5 +1,7 @@
 # C++ SDK 3.1.0 Lite1 integration
 
+> 历史设计/实施记录，保留当时决策。当前为 C++ SDK 3.1.0、同点 A 循环、无 TCP 偏置核验；当前操作和配置见 [文档索引](../../README.md)。
+
 User confirmed the new firmware works with GHand-Cpp-SDK 3.1.0 and asked to connect the existing pick/place flow. Grip angles and signed currents remain uncalibrated.
 
 - Keep UR3 motion and path derivation in Python. A persistent C++ subprocess owns the EtherCAT connection using the already built SDK library.

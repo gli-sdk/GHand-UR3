@@ -1,4 +1,9 @@
-"""Passive one-hour capture; never opens the hand SDK or robot connection."""
+"""Linux 旁路日志采集，手动运行 main() 才启动。输出目录必须新建；接口取自配置。
+普通采样约每秒一次，硬件计数/内核查询约每 10 秒一次；它不连接 SDK、不读 AA 温度，
+不执行自动停机。电脑采集时间用于与手部 JSONL 对齐。
+
+Passive one-hour capture; never opens the hand SDK or robot connection.
+"""
 import argparse
 import datetime,json,os,subprocess,time
 from pathlib import Path

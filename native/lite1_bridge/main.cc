@@ -1,4 +1,6 @@
-// Persistent JSON-line bridge to the user's validated GHand C++ SDK.
+// Lite1 JSON-line bridge to the externally built GHand C++ SDK 3.1.0.
+// status/open/grasp/stop/quit only; no automatic fault clear or reconnect.
+// --describe is offline. A status-only session exits without sending Stop.
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -44,6 +46,7 @@ std::vector<JointCommand> build_commands(const json& request, bool grasp) {
   if (grasp && (!request.at("grasp_currents_pct").is_object() || request.at("grasp_currents_pct").size() != 5))
     throw std::runtime_error("Expected five flexion currents");
   const int velocity = percentage(request.at("hand_velocity"), false);
+  // POSITION uses a current limit; CURRENT flexors override it with signed targets.
   const int limit = percentage(request.at("hand_current"), false);
   std::vector<JointCommand> commands;
   for (const auto& spec : active) {
@@ -94,12 +97,15 @@ json status(Master& master, GHand& hand, const std::atomic<long long>& joints_at
     }
   }
   if (joints.size() != 6) throw std::runtime_error("Missing Lite1 active-joint feedback");
+  // Aggregate hand fault only: raw hand fault bits and temperature are not exported.
   return {{"ok", true}, {"fault", fault}, {"enabled", static_cast<int>(h.value.joints_state)},
           {"joints", joints}};
 }
 void stop_and_confirm(Master& master, GHand& hand,
                       const std::atomic<long long>& joints_at,
                       const std::atomic<long long>& hand_at) {
+  // SDK Stop holds position; it does not disable drive force.
+  // FAULT/DISABLED do not satisfy this strict STOPPED-only acknowledgement.
   require(hand.Stop());
   const auto sent_after = now_ms();
   const auto deadline = sent_after + 1500;

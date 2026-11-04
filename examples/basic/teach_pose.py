@@ -1,4 +1,7 @@
-"""Move arm to BASE_TARGET_POSE, then stop for teaching.
+"""Legacy active-motion example: executing or importing this file moves the arm toward
+a hard-coded target. Lite1 teaching is lite1_pick_place.py --teach, a separate workflow.
+
+Move arm to BASE_TARGET_POSE, then stop for teaching.
 
 Connect to the UR robot, solve IK for BASE_TARGET_POSE, move the arm there,
 then disconnect and exit — leaving the arm at the target pose ready for teaching.

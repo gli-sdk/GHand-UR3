@@ -1,4 +1,7 @@
-﻿"""Simple GHand release smoke test.
+﻿"""Legacy G5 / UR3 example. Uses the retained Python package, not the Lite1 C++ bridge.
+See docs/legacy-g5.md for dependencies and hardware requirements.
+
+Simple GHand release smoke test.
 
 Run this file only when the G5 hand is connected over EtherCAT.
 """

@@ -1,3 +1,7 @@
+# Dependencies for the retained G5 / UR3 Python examples.
+# Lite1 standalone examples use urx plus the separately built C++ SDK 3.1.0 bridge.
+# collision_sdk is also required for legacy package imports: install a matching
+# wheel separately (docs/legacy-g5.md); it is not supplied by this requirements file.
 pysoem
 netifaces
 setuptools
@@ -9,5 +13,4 @@ pybullet
 matplotlib
 urx
 
-# Optional: collision SDK (install matching wheel from wheels/)
-# wheels/collision_sdk-0.1.0-cp312-cp312-linux_x86_64.whl
+# Supplied collision_sdk wheels target CPython 3.12 Linux or 3.13 Windows.

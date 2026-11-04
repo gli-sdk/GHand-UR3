@@ -1,3 +1,6 @@
+"""Legacy G5 / UR3 example. Uses the retained Python package, not the Lite1 C++ bridge.
+See docs/legacy-g5.md for dependencies and hardware requirements.
+"""
 from __future__ import annotations
 
 import collections

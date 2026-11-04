@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Scan UR3 + G5 reachable workspace and save CSV/PNG outputs."""
+"""Legacy G5 / UR3 example. Uses the retained Python package, not the Lite1 C++ bridge.
+See docs/legacy-g5.md for dependencies and hardware requirements.
+
+Scan UR3 + G5 reachable workspace and save CSV/PNG outputs.
+"""
 
 from __future__ import annotations
 

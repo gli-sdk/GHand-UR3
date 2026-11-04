@@ -1,6 +1,6 @@
 # Lite1 固定点抓放项目记录
 
-保存日期：2026-11-04。当前以 UR3 + GHand Lite1 / C++ SDK 3.1.0 为工作主线。
+配置快照/记录日期：2026-11-04。当前以 UR3 + GHand Lite1 / C++ SDK 3.1.0 为工作主线。
 
 ## 文件入口
 
@@ -50,4 +50,8 @@ AA 目标 75°；grasp_wait_s=1.0 s；抓取稳定窗口 0.5 s；张手稳定窗
 恢复已跟踪的 Pico 映射参数和 G5 安装位姿到 HEAD；此前已提交的基础映射模块及通用 G5/UR3 代码保留。
 历史 Lite1 日志归档到本地 `outputs/logs/`，其他 `outputs/` 证据保留；关键 AA 故障记录另存 `docs/records/` 随代码提交。
 旧设计文档位于 `docs/superpowers/`，只作为历史记录；当前行为以 README、代码和本文件为准。
-本次只整理文件、运行离线检查并保存 Git 提交，不启动硬件或监控。
+整理只涉及文件、离线验证和 Git 保存，不启动硬件或监控。
+
+## 当前操作文档
+
+完整命令见 [操作指南](lite1-usage.md)，字段解释见 [配置参考](lite1-configuration.md)，错误码和恢复边界见 [故障排查](lite1-troubleshooting.md)。

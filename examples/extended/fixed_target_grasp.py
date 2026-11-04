@@ -1,4 +1,7 @@
-"""Fixed-target adaptive grasp, lift, place, and release demo.
+"""Legacy G5 adaptive grasp example; execution controls real hardware using the
+retained Python package. This is separate from the Lite1 fixed-point C++ workflow.
+
+Fixed-target adaptive grasp, lift, place, and release demo.
 
 Hard-coded target pose — no camera / no vision.
 Run from the ur3_ghand root:

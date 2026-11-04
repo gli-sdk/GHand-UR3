@@ -1,5 +1,7 @@
 # UR3 + Lite1 最小循环抓放
 
+> 历史设计/实施记录，保留当时决策。当前为 C++ SDK 3.1.0、同点 A 循环、无 TCP 偏置核验；当前操作和配置见 [文档索引](../../README.md)。
+
 用户已确定：EtherCAT、SDK 3.1.0，只示教 A，B 沿基座 X 平移，A/B 上方各一个 waypoint，固定姿态循环。
 
 - 独立 `examples/basic/lite1_pick_place.py`，直接使用新版 `ghand` 和 `urx.URRobot`。

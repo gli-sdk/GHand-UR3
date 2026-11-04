@@ -1,5 +1,7 @@
 # Lite1 Pick and Place Implementation Plan
 
+> 历史设计/实施记录，保留当时决策。当前为 C++ SDK 3.1.0、同点 A 循环、无 TCP 偏置核验；当前操作和配置见 [文档索引](../../README.md)。
+
 > **For agentic workers:** Use superpowers:executing-plans to implement this plan inline. The user requested the simplest implementation.
 
 **Goal:** Teach A once and repeatedly move objects to B translated along base X, with an overhead waypoint at each end.

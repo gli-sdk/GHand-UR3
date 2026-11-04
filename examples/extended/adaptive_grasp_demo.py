@@ -1,3 +1,6 @@
+"""Legacy G5 adaptive grasp example; execution controls real hardware using the
+retained Python package. This is separate from the Lite1 fixed-point C++ workflow.
+"""
 import logging
 from pathlib import Path
 import sys

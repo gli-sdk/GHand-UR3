@@ -12,7 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""GHand SDK public API.
+"""Legacy Python hand API retained for the G5 workflows.
+The Lite1 examples use a separate C++ SDK 3.1.0 bridge.
+
+GHand SDK public API.
 
 This package provides a high-level interface for controlling the GHand
 dexterous hand via EtherCAT, CAN-FD, or RS-485.

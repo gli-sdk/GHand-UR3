@@ -1,12 +1,13 @@
-"""
+"""保留的 G5 URDF IK 实机运动示例；从仓库根目录运行，需安装旧 Python 包依赖。
+Lite1 固定点循环使用 lite1_pick_place.py，不使用本示例中的硬编码目标。
+
 UR 机械臂 TCP 目标位姿运动示例
 =============================
 根据目标 TCP 位姿和当前 TCP 定义，通过 URDF IK 求解六轴关节角，
 再使用 urx movej() 控制机械臂运动。
 
 运行方式:
-    source ../../venv/bin/activate
-    python arm_move.py
+    python examples/basic/arm_move.py
 
 注意:
     - 确保机械臂已上电并处于远程控制模式

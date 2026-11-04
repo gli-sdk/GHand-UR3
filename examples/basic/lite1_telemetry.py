@@ -1,4 +1,8 @@
-"""Optional JSONL capture of existing bridge replies; no device I/O."""
+"""JSONL 手部反馈日志，仅保存现有请求收到的数据。正常记录最多 2 Hz，收到的故障立即记录；
+断连时的 last_feedback 是历史快照，不是断连后的实测值。没有 AA 独立温度字段。
+
+Optional JSONL capture of existing bridge replies; no device I/O.
+"""
 import copy
 from datetime import datetime
 import json
