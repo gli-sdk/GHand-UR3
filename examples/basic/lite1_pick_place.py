@@ -3,8 +3,8 @@
 默认离线预览；--execute 先低速回 A，再执行同点抓放；--cycles 0 持续循环。
 --hand-test 仅调手；--open-hand 单独张手；--teach 保持预抓手型并记录用户示教的 A。
 --hand-log 复用执行会话记录反馈，不启动独立链路监控。
---status 初始化发现故障可能直接退出；原始错误读取见 docs/lite1-troubleshooting.md。
-UR 位姿单位为米和旋转向量弧度，不是 RPY；字段说明见 docs/lite1-configuration.md。
+--status 初始化发现故障可能直接退出；原始错误读取见 README.zh.md#故障排查。
+UR 位姿单位为米和旋转向量弧度，不是 RPY；字段说明见 README.zh.md#配置。
 异常退出尝试停止设备，不自动清错、回位、禁用驱动或重新执行。
 """
 from __future__ import annotations

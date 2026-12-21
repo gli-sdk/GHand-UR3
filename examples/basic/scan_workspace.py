@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Legacy G5 / UR3 example. Uses the retained Python package, not the Lite1 C++ bridge.
-See docs/legacy-g5.md for dependencies and hardware requirements.
+See README.md#ghand-5 for dependencies and hardware requirements.
 
 Scan UR3 + G5 reachable workspace and save CSV/PNG outputs.
 """

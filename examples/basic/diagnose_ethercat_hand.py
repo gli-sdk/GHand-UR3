@@ -1,5 +1,5 @@
 """Legacy Python EtherCAT adapter probe for the G5 path.
-For Lite1 joint faults use the C++ bridge or SDK 09_hand_state; see docs/lite1-troubleshooting.md.
+For Lite1 joint faults use the C++ bridge or SDK 09_hand_state; see README.md#troubleshooting.
 
 Diagnose EtherCAT hand connection by testing each network interface.
 """

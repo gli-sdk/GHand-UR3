@@ -1,7 +1,7 @@
 # Dependencies for the retained G5 / UR3 Python examples.
 # Lite1 standalone examples use urx plus the separately built C++ SDK 3.1.0 bridge.
 # collision_sdk is also required for legacy package imports: install a matching
-# wheel separately (docs/legacy-g5.md); it is not supplied by this requirements file.
+# wheel separately (README.md#ghand-5); it is not supplied by this requirements file.
 pysoem
 netifaces
 setuptools

@@ -7,3 +7,4 @@ outputs/
 .pytest_cache/
 # Local Lite1 test logs (archived under outputs/logs/).
 /lite1*.log
+/tests/
